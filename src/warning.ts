@@ -13,7 +13,7 @@ export function showWarning(): Promise<void> {
     const calm = el('button', { class: 'xp-button primary', type: 'button' }, () => m().warning.enterCalm);
     const full = el('button', { class: 'xp-button', type: 'button' }, () => m().warning.enterFull);
     const screen = el('div', { class: 'warning', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'warning-title', 'aria-describedby': 'warning-text' });
-    const title = blackletter(() => m().warning.title, 'h1');
+    const title = blackletter(() => m().warning.title, 'h2');
     title.id = 'warning-title';
     screen.append(
       languageSwitch(),

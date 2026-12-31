@@ -214,8 +214,10 @@ function contact(): DesktopSection {
   return { id: 'contact', label: () => m().sections.contact, icon: 'chat', element };
 }
 
-export function createSections(programs: Programs) {
-  const sections = [intro(programs), tech(), work(), education(), contact()];
-  sections.forEach(({ element }) => makeDraggable(element.querySelector<HTMLElement>('.xp-window')!));
-  return sections;
-}
+/** Una función por sección, para armarlas de a una sin trabar la página. */
+export const sectionBuilders = (programs: Programs): (() => DesktopSection)[] =>
+  [() => intro(programs), tech, work, education, contact].map((build) => () => {
+    const section = build();
+    makeDraggable(section.element.querySelector<HTMLElement>('.xp-window')!);
+    return section;
+  });

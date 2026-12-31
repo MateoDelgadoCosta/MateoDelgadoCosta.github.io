@@ -25,9 +25,14 @@ const maps = {
 export type IconName = keyof typeof maps;
 
 export function icon(name: IconName, size = 32): SVGSVGElement {
-  const rects = maps[name]
-    .flatMap((row, y) => [...row].map((c, x) =>
-      colors[c] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${colors[c]}"/>` : ''))
-    .join('');
-  return svg(`<svg class="icon" width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${rects}</svg>`);
+  // Un solo trazo por color: con un rectángulo por píxel la página tenía miles de elementos.
+  const strokes: Record<string, string> = {};
+  maps[name].forEach((row, y) => {
+    for (const run of row.matchAll(/([^.])\1*/g)) {
+      const [pixels, color] = run;
+      strokes[color!] = `${strokes[color!] ?? ''}M${run.index} ${y}h${pixels.length}v1h-${pixels.length}z`;
+    }
+  });
+  const paths = Object.entries(strokes).map(([color, d]) => `<path fill="${colors[color]}" d="${d}"/>`).join('');
+  return svg(`<svg class="icon" width="${size}" height="${size}" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${paths}</svg>`);
 }

@@ -32,7 +32,6 @@ export function createCarousel(track: HTMLElement, sections: Section[], onChange
     });
     sections[index]!.element.querySelector('[data-scroll]')?.scrollTo(0, 0);
     lockedUntil = performance.now() + (isCalm() || instant ? 200 : MOVE_MS);
-    history.replaceState(null, '', `#${sections[index]!.id}`);
     previous?.onLeave?.();
     sections[index]!.onEnter?.();
     onChange(index);
@@ -114,14 +113,11 @@ export function createCarousel(track: HTMLElement, sections: Section[], onChange
 
   return {
     go,
+    /** Siempre empieza por la primera sección: no se recuerda dónde estaba la persona. */
     start() {
       enabled = true;
-      if (index >= 0) {
-        sections[index]!.onEnter?.();
-        return;
-      }
-      const fromHash = sections.findIndex((section) => `#${section.id}` === location.hash);
-      go(Math.max(0, fromHash), true);
+      if (index === 0) sections[0]!.onEnter?.();
+      else go(0, true);
     },
     pause() {
       enabled = false;

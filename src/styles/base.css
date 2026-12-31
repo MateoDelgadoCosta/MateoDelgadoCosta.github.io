@@ -16,12 +16,18 @@
 
 * { box-sizing: border-box; }
 
-html, body {
+html, body { margin: 0; background: var(--night); }
+
+/* Versión sin JavaScript */
+#static { position: relative; max-width: 720px; margin: 0 auto; padding: 24px; background: var(--cream); }
+#static :is(h2, h3, p, ul) { margin-top: 14px; }
+.js #static { display: none; }
+html:not(.js) :is(#wallpaper, #flyers, #desktop) { display: none; }
+
+.js, .js body {
   height: 100%;
-  margin: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: var(--night);
 }
 
 body {

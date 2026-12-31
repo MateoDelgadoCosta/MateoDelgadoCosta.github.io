@@ -1,10 +1,11 @@
+import { pageDescription, pageTitle } from './data/seo';
+
 export const languages = { en: 'English', es: 'Español', pt: 'Português' } as const;
 export type Lang = keyof typeof languages;
 export type Localized = Record<Lang, string>;
 
 const en = {
   locale: 'en-GB',
-  description: 'Portfolio of Mateo Delgado Costa, software developer.',
   language: 'Language',
   close: (title: string) => `Close ${title}`,
   nav: 'Sections',
@@ -107,7 +108,6 @@ export type Messages = typeof en;
 
 const es: Messages = {
   locale: 'es-AR',
-  description: 'Portfolio de Mateo Delgado Costa, programador.',
   language: 'Idioma',
   close: (title) => `Cerrar ${title}`,
   nav: 'Secciones',
@@ -209,7 +209,6 @@ fecha, cls, salir`,
 
 const pt: Messages = {
   locale: 'pt-BR',
-  description: 'Portfólio de Mateo Delgado Costa, programador.',
   language: 'Idioma',
   close: (title) => `Fechar ${title}`,
   nav: 'Seções',
@@ -341,7 +340,8 @@ export function bind<N extends Node>(node: N, apply: (node: N) => void) {
 
 function paintDocument() {
   document.documentElement.lang = current === 'pt' ? 'pt-BR' : current;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', m().description);
+  document.title = tr(pageTitle);
+  document.querySelector('meta[name="description"]')?.setAttribute('content', tr(pageDescription));
 }
 paintDocument();
 

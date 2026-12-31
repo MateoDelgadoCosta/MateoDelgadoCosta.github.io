@@ -9,13 +9,12 @@ import './styles/effects.css';
 import './styles/calm.css';
 import { createAssistant } from './assistant';
 import { createCarousel } from './carousel';
-import { profile } from './data/profile';
 import { projects } from './data/projects';
 import { el } from './dom';
 import { createFlyers } from './flyers';
 import { m } from './i18n';
 import { createScreensaver } from './screensaver';
-import { createSections, openProject } from './sections';
+import { openProject, sectionBuilders, type DesktopSection } from './sections';
 import { createTaskbar } from './taskbar';
 import { openTerminal } from './terminal';
 import { drawWallpaper } from './wallpaper';
@@ -27,7 +26,7 @@ const desktop = byId('desktop');
 const track = byId('track');
 const wallpaper = byId('wallpaper');
 
-document.title = `${profile.fullName} · Portfolio`;
+byId('static').remove();
 drawWallpaper(wallpaper);
 
 /** Three.js se descarga recién al abrir el cubo. */
@@ -54,6 +53,9 @@ async function openCube() {
   }
 }
 
+// La advertencia sale primero; el escritorio se arma detrás, de a una sección, para no trabar la página.
+const accepted = showWarning();
+
 const screensaver = createScreensaver();
 const terminal = () => openTerminal({
   sections,
@@ -63,8 +65,15 @@ const terminal = () => openTerminal({
   showPipes: () => void screensaver.show(),
 });
 
-const sections = createSections({ openCube, openTerminal: terminal });
-track.append(...sections.map((section) => section.element));
+const pause = () => new Promise((resolve) => setTimeout(resolve));
+const sections: DesktopSection[] = [];
+for (const build of sectionBuilders({ openCube, openTerminal: terminal })) {
+  await pause();
+  const section = build();
+  sections.push(section);
+  track.append(section.element);
+}
+await pause();
 
 const assistant = createAssistant(desktop);
 const flyers = createFlyers(byId('flyers'));
@@ -86,13 +95,12 @@ const markActive = createTaskbar(byId('taskbar'), {
     flyers.stop();
     assistant.stop();
     screensaver.stop();
-    void begin();
+    desktop.inert = true;
+    void showWarning().then(start);
   },
 });
 
-async function begin() {
-  desktop.inert = true;
-  await showWarning();
+function start() {
   desktop.inert = false;
   carousel.start();
   flyers.start();
@@ -100,4 +108,5 @@ async function begin() {
   screensaver.start();
 }
 
-void begin();
+await accepted;
+start();
