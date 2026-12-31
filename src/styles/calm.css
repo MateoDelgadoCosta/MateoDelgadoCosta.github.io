@@ -1,0 +1,54 @@
+/* Modo tranquilo: la misma estructura de ventanas, sin nada de lo psicodélico ni de terror. */
+[data-mode='calm'] {
+  --blue: #3d5a80;
+  --green: #4f7a5b;
+  --magenta: #3d5a80;
+  --cream: #f6f5f1;
+  --ink: #252b36;
+}
+
+[data-mode='calm'] .sky { fill: #2a3850; }
+[data-mode='calm'] .sun { display: none; }
+[data-mode='calm'] .hill { fill: #34495a; }
+[data-mode='calm'] .hill:nth-of-type(2) { fill: #3a5261; }
+[data-mode='calm'] .hill:nth-of-type(3) { fill: #415b67; }
+[data-mode='calm'] .hill:nth-of-type(4) { fill: #49656e; }
+
+[data-mode='calm'] .super3d {
+  color: #f6f5f1;
+  font: 600 clamp(28px, 4.5vw, 44px)/1.15 var(--ui);
+  text-shadow: none !important;
+  text-transform: none;
+}
+
+[data-mode='calm'] .xp-window { border: 1px solid #22304a; border-radius: 6px 6px 0 0; box-shadow: 0 8px 26px #0005; }
+[data-mode='calm'] .xp-title { margin: 0; border-radius: 5px 5px 0 0; background: #3d5a80; font-weight: 600; text-shadow: none; }
+[data-mode='calm'] .xp-status { border-color: #dcd9d0; background: #ebe9e2; }
+[data-mode='calm'] .xp-close { border-color: #ffffff66; background: #7c4a4f; }
+[data-mode='calm'] .section .xp-close { display: none; }
+[data-mode='calm'] .xp-button { border-color: #8a93a3; background: #fff; }
+[data-mode='calm'] .xp-button:hover { box-shadow: inset 0 0 0 1px #3d5a80; }
+[data-mode='calm'] .xp-button.primary { border-color: #3d5a80; background: #3d5a80; color: #fff; }
+
+[data-mode='calm'] #taskbar { background: #1f2b40; }
+[data-mode='calm'] .start { border-radius: 0; background: #2f6047; font-size: 15px; font-style: normal; font-weight: 600; text-shadow: none; }
+[data-mode='calm'] .task { background: #2f3f5b; }
+[data-mode='calm'] .task[aria-current] { background: #47608a; box-shadow: none; }
+[data-mode='calm'] .tray { background: none; box-shadow: none; }
+[data-mode='calm'] #start-menu { background: #1f2b40; backdrop-filter: none; box-shadow: 0 6px 20px #0006; }
+[data-mode='calm'] #start-menu button:is(:hover, :focus-visible) { background: #47608a; }
+
+[data-mode='calm'] :is(.icon, .swatch, .pyramid) { filter: saturate(0.55); }
+[data-mode='calm'] .tech-pyramid { background: #2a3245; }
+[data-mode='calm'] .tags li { background: #e2e6ed; color: var(--ink); }
+[data-mode='calm'] .d20 { border-color: #2a3245; filter: saturate(0.35); }
+[data-mode='calm'] .folder.chosen { background: #3d5a8022; }
+[data-mode='calm'] .install-bar i { background: var(--green); }
+[data-mode='calm'] .install-loaders { display: none; }
+[data-mode='calm'] .note { border-radius: 4px; background: #f4eecb; box-shadow: 0 6px 18px #0004; color: var(--ink); font: 15px/1.5 var(--ui); rotate: none; }
+[data-mode='calm'] .note h3 { font-size: 17px; font-weight: 600; }
+[data-mode='calm'] .note input { border-bottom: 1px solid var(--ink); }
+[data-mode='calm'] .note input::placeholder { color: #5a6070; }
+[data-mode='calm'] .note [aria-pressed='true'] { text-decoration: line-through; }
+[data-mode='calm'] .cube-canvas { background: #2a3245; }
+[data-mode='calm'] :focus-visible { outline-color: #7fa7de; }

@@ -1,0 +1,133 @@
+:root {
+  --night: #14061f;
+  --blue: #245edc;
+  --green: #3c9a2e;
+  --magenta: #ff2e93;
+  --acid: #b6ff3b;
+  --yellow: #ffe600;
+  --cream: #fff4dc;
+  --blood: #c1121f;
+  --ink: #221430;
+  --taskbar: 42px;
+  --ui: Tahoma, Verdana, 'DejaVu Sans', Geneva, sans-serif;
+  --gothic: 'UnifrakturCook', 'Old English Text MT', serif;
+  --block: 'Bowlby One', Impact, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--night);
+}
+
+body {
+  color: var(--ink);
+  font: 15px/1.5 var(--ui);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+[hidden], [data-mode='calm'] .full-only { display: none !important; }
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 2px;
+}
+
+#wallpaper, #flyers { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#wallpaper > svg {
+  position: absolute;
+  inset: 0 0 -12%;
+  width: 100%;
+  height: 112%;
+  transform: translateY(calc(var(--index, 0) * -2.5%));
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.rings { animation: rings 26s linear infinite; }
+@keyframes rings { to { transform: scale(var(--ring-zoom)); } }
+
+#desktop { position: fixed; inset: 0; overflow: hidden; }
+#track {
+  height: 100%;
+  transform: translateY(calc(var(--index, 0) * -100%));
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1);
+}
+#track.instant { transition: none; }
+
+[data-mode='calm'] *, [data-mode='calm'] *::before, [data-mode='calm'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Barra de tareas */
+#taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--taskbar) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  display: flex;
+  background: linear-gradient(#5b93f5, #245edc 12%, #245edc 85%, #173fa0);
+  color: #fff;
+}
+#taskbar button { border: 0; color: #fff; }
+.start {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px 0 10px;
+  border-radius: 0 14px 14px 0;
+  background: linear-gradient(#6cc55c, #2f7d24 14%, #2f7d24 80%, #1f5b18);
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 700;
+  text-shadow: 1px 2px 2px #0006;
+}
+#taskbar nav { flex: 1; min-width: 0; display: flex; gap: 4px; padding: 4px 8px; }
+.task {
+  flex: 0 1 160px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-radius: 3px;
+  background: linear-gradient(#5e94f3, #2f6ae0 20%);
+  font-size: 13px;
+}
+.task span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task[aria-current] { background: #173a94; box-shadow: inset 0 0 0 1px #0c2566, inset 0 -3px var(--acid); }
+.tray { display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #1550b4; box-shadow: inset 1px 0 #0b3a8c; font-size: 13px; }
+.lang { height: 28px; padding: 0 2px; border: 1px solid #ffffff59; border-radius: 3px; background: transparent; color: #fff; }
+.lang option { background: #fff; color: #14061f; }
+.calm-toggle { width: 32px; height: 32px; padding: 0; background: none; font-size: 20px; line-height: 1; }
+
+#start-menu {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: min(280px, 90vw);
+  padding: 8px;
+  border: 1px solid #ffffff59;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(140deg, #ffffff38, #ffffff0d 45%), #14061fd9;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 30px #0009;
+}
+#start-menu button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 6px; background: none; text-align: left; }
+#start-menu button:hover, #start-menu button:focus-visible { background: #ff2e9366; }
+#start-menu hr { border: 0; border-top: 1px solid #ffffff40; }
+
+@media (max-width: 860px) {
+  .task { flex: 1 1 0; justify-content: center; padding: 0; }
+  .task span, .start > span:last-child { display: none; }
+  .start { padding: 0 12px 0 8px; }
+  #taskbar nav { padding: 4px; }
+  .tray { gap: 6px; padding: 0 8px; }
+}

@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+.DS_Store
+# Capturas de trabajos ajenos usadas como referencia
+referencias/
