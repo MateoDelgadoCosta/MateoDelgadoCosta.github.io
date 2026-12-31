@@ -41,7 +41,7 @@ const meta = (key: 'name' | 'property', name: string, content: string) =>
   `<meta ${key}="${name}" content="${escape(content)}" />`;
 const head = [
   meta('name', 'description', pageDescription.en),
-  meta('name', 'google-site-verification', 'Ur_hAqNaoY_h8DFb8WYCDl82ZmaOD65stRlIZfrS_bE'),
+  meta('name', 'google-site-verification', 'tD7gkWv6FmdsrRirpRmqKyTh6hFeJ3v8YtaE2zKIio0'),
   `<link rel="canonical" href="${siteUrl}" />`,
   meta('property', 'og:type', 'profile'),
   meta('property', 'og:url', siteUrl),
