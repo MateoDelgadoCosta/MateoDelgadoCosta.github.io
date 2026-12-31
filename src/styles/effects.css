@@ -106,8 +106,6 @@ h2.super3d { font-size: clamp(28px, 6.5vw, 60px); }
 .cube-info { display: flex; justify-content: space-between; gap: 12px; }
 .cube-clock { font: 24px/1 VT323, monospace; }
 .cube-actions { display: flex; gap: 8px; }
-.cube-keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
-.cube-keys .xp-button { padding: 5px 0; }
 
 /* Terminal */
 .cmd-window .xp-body { display: flex; padding: 0; background: #0a0710; }
@@ -122,8 +120,8 @@ h2.super3d { font-size: clamp(28px, 6.5vw, 60px); }
 .screensaver { position: fixed; inset: 0; z-index: 20; background: #05010a; cursor: none; }
 .screensaver canvas { display: block; }
 
-/* Disqui */
-.disk { position: absolute; right: 18px; bottom: calc(var(--taskbar) + 6px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 8px; pointer-events: none; }
+/* Disqui: capa propia, para que ningún navegador lo pinte debajo de las ventanas. */
+.disk { position: absolute; z-index: 5; transform: translateZ(0); right: 18px; bottom: calc(var(--taskbar) + 6px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 8px; pointer-events: none; }
 .disk > * { pointer-events: auto; }
 .disk-body { width: 84px; padding: 0; border: 0; background: none; transform-origin: 80% 100%; transition: transform 2s; animation: disk 3.4s ease-in-out infinite; }
 .disk-body svg { display: block; width: 100%; }
@@ -134,7 +132,7 @@ h2.super3d { font-size: clamp(28px, 6.5vw, 60px); }
 .disk[data-level='4'] .disk-body { transform: scale(1.5) rotate(-10deg); }
 .disk[data-level='3'] .disk-shell { fill: #6d31d2; }
 .disk[data-level='4'] .disk-shell { fill: var(--blood); }
-.disk-bubble { display: flex; gap: 6px; align-items: flex-start; width: 220px; margin-bottom: 14px; padding: 10px 6px 10px 12px; border: 1px solid #14061f; border-radius: 8px 8px 0 8px; background: #ffffd9; box-shadow: 0 6px 18px #0008; font-size: 13px; }
+.disk-bubble { position: relative; z-index: 1; display: flex; gap: 6px; align-items: flex-start; width: 220px; margin-bottom: 14px; padding: 10px 6px 10px 12px; border: 1px solid #14061f; border-radius: 8px 8px 0 8px; background: #ffffd9; box-shadow: 0 6px 18px #0008; font-size: 13px; }
 .disk-bubble p { flex: 1; }
 .disk-bubble button { flex: none; width: 28px; height: 28px; margin: -6px 0 0; padding: 0; border: 0; background: none; }
 @media (max-width: 720px) { .disk { right: 8px; } .disk-body { width: 48px; } }

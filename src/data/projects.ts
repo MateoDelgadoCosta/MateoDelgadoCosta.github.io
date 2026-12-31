@@ -8,11 +8,23 @@ export interface Project {
   /** Solo repositorios públicos: uno privado le da 404 a quien visita. */
   repo?: string;
   web?: string;
+  videos?: string[];
   /** El backend usa un plan gratuito que se duerme y tarda en responder la primera vez. */
   slowStart?: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    name: 'AulaQuest',
+    summary: { en: 'Gamified learning platform', es: 'Plataforma educativa gamificada', pt: 'Plataforma educacional gamificada' },
+    description: {
+      en: 'A learning platform that turns a course into a game, with experience points, coins, rankings and challenges. It is a university project built by several teams: microservices behind an API gateway, connected through Kafka and brought together in a single frontend. I worked on the roadmap service, the path each student follows, which uses Neo4j.',
+      es: 'Una plataforma educativa que convierte la cursada en un juego, con experiencia, monedas, rankings y desafíos. Es un proyecto de la facultad hecho entre varios equipos: microservicios detrás de un API gateway, conectados con Kafka y reunidos en un frontend unificado. Yo participé en el servicio de roadmap, el camino que recorre cada estudiante, que usa Neo4j.',
+      pt: 'Uma plataforma educacional que transforma o curso em um jogo, com experiência, moedas, rankings e desafios. É um projeto da faculdade feito por várias equipes: microsserviços atrás de um API gateway, conectados com Kafka e reunidos em um front-end unificado. Eu participei do serviço de roadmap, o caminho que cada estudante percorre, que usa Neo4j.',
+    },
+    tech: ['Java 21', 'Spring Boot', 'Microservices', 'API Gateway', 'Kafka', 'Neo4j', 'PostgreSQL', 'Flyway', 'Docker', 'GitHub Actions'],
+    videos: ['https://youtu.be/KdUW7zKKMUc', 'https://youtu.be/gnN83pAGz1g'],
+  },
   {
     name: 'Monolith Tower',
     summary: { en: 'Logic puzzle', es: 'Puzle de lógica', pt: 'Quebra-cabeça de lógica' },

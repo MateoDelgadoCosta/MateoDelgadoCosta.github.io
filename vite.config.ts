@@ -16,7 +16,8 @@ const staticContent = `
       <p>${profile.age} years old. ${escape(profile.career.en)}. ${escape(profile.status.en)}.</p>
       <h2>Projects</h2>
       ${projects.map((p) => `<article><h3>${escape(p.name)}</h3><p>${escape(p.description.en)}</p><p>${escape(p.tech.join(', '))}</p><p>${
-        [p.web && link(p.web, `${p.name} website`), p.repo && link(p.repo, `${p.name} repository`)].filter(Boolean).join(' · ')}</p></article>`).join('\n      ')}
+        [p.web && link(p.web, `${p.name} website`), p.repo && link(p.repo, `${p.name} repository`),
+          ...(p.videos ?? []).map((href, i) => link(href, `${p.name} video ${i + 1}`))].filter(Boolean).join(' · ')}</p></article>`).join('\n      ')}
       <h2>Technologies</h2>
       <ul>${technologies.map((t) => `<li><strong>${escape(t.name.en)}:</strong> ${escape(t.items.join(', '))}</li>`).join('')}</ul>
       <h2>Contact</h2>

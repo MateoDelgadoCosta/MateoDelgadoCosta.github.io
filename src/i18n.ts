@@ -35,7 +35,7 @@ const en = {
   tech: { window: 'Control Panel', rebuild: 'Rebuild', count: (n: number) => `${n} categories` },
   projects: {
     window: 'My Projects', count: (n: number) => `${n} objects`, die: "Can't decide which one to open? Let the die choose.",
-    web: 'Visit website', repo: 'View repository',
+    web: 'Visit website', repo: 'View repository', video: (n: number) => `Watch video ${n}`,
     slow: 'The free server falls asleep: the first load may take a few minutes.',
   },
   die: { roll: 'Roll the die', rolling: 'Rolling…', result: (n: number) => `You got ${n}. Roll again` },
@@ -75,12 +75,10 @@ const en = {
   ] as [string, string][],
   cube: {
     loading: 'Loading cube…', error: 'The cube could not be opened: it needs a connection and a browser with WebGL.',
-    label: "Rubik's cube. You can also play with the buttons below.",
-    solved: 'Solved. Scramble it to start.', scrambling: 'Scrambling…', ready: 'Scrambled. Your turn!',
+    label: "Rubik's cube. Drag a face to turn it, or the background to rotate the cube.",
+    solved: 'Solved. Scramble it to start.', scrambling: 'Scrambling…', ready: 'Scrambled. Drag a face to turn it.',
     unsolved: 'Unsolved. Drag a face to turn it.', win: (time: string) => `Solved in ${time}!`,
     scramble: 'Scramble', reset: 'Reset',
-    turn: (face: string, back: boolean) => `Turn ${face} face${back ? ' backwards' : ''}`,
-    faces: { U: 'top', D: 'bottom', L: 'left', R: 'right', F: 'front', B: 'back' } as Record<string, string>,
   },
   cmd: {
     input: 'Command', intro: 'Portfolio XP [Version 0.99]\nType "help" to see the commands.\n\n',
@@ -137,7 +135,7 @@ const es: Messages = {
   tech: { window: 'Panel de control', rebuild: 'Reconstruir', count: (n) => `${n} categorías` },
   projects: {
     window: 'Mis proyectos', count: (n) => `${n} objetos`, die: '¿No sabés cuál abrir? Que decida el dado.',
-    web: 'Ir a la web', repo: 'Ver repositorio',
+    web: 'Ir a la web', repo: 'Ver repositorio', video: (n) => `Ver video ${n}`,
     slow: 'El servidor gratuito se duerme: la primera carga puede tardar unos minutos.',
   },
   die: { roll: 'Tirar el dado', rolling: 'Rodando…', result: (n) => `Salió ${n}. Tirar de nuevo` },
@@ -177,12 +175,10 @@ const es: Messages = {
   ],
   cube: {
     loading: 'Cargando cubo…', error: 'No se pudo abrir el cubo: hace falta conexión y un navegador con WebGL.',
-    label: 'Cubo Rubik. También se juega con los botones de abajo.',
-    solved: 'Armado. Mezclalo para empezar.', scrambling: 'Mezclando…', ready: 'Mezclado. ¡Tu turno!',
+    label: 'Cubo Rubik. Arrastrá una cara para girarla, o el fondo para rotar el cubo.',
+    solved: 'Armado. Mezclalo para empezar.', scrambling: 'Mezclando…', ready: 'Mezclado. Arrastrá una cara para girarla.',
     unsolved: 'Desarmado. Arrastrá una cara para girarla.', win: (time) => `¡Lo armaste en ${time}!`,
     scramble: 'Mezclar', reset: 'Reiniciar',
-    turn: (face, back) => `Girar cara ${face}${back ? ' al revés' : ''}`,
-    faces: { U: 'de arriba', D: 'de abajo', L: 'izquierda', R: 'derecha', F: 'de adelante', B: 'de atrás' },
   },
   cmd: {
     input: 'Comando', intro: 'Portfolio XP [Versión 0.99]\nEscribí "ayuda" para ver los comandos.\n\n',
@@ -238,7 +234,7 @@ const pt: Messages = {
   tech: { window: 'Painel de controle', rebuild: 'Reconstruir', count: (n) => `${n} categorias` },
   projects: {
     window: 'Meus projetos', count: (n) => `${n} objetos`, die: 'Não sabe qual abrir? Deixe o dado decidir.',
-    web: 'Ir ao site', repo: 'Ver repositório',
+    web: 'Ir ao site', repo: 'Ver repositório', video: (n) => `Ver vídeo ${n}`,
     slow: 'O servidor gratuito adormece: o primeiro carregamento pode levar alguns minutos.',
   },
   die: { roll: 'Jogar o dado', rolling: 'Rolando…', result: (n) => `Deu ${n}. Jogar de novo` },
@@ -278,12 +274,10 @@ const pt: Messages = {
   ],
   cube: {
     loading: 'Carregando cubo…', error: 'Não foi possível abrir o cubo: é preciso ter conexão e um navegador com WebGL.',
-    label: 'Cubo mágico. Também dá para jogar com os botões abaixo.',
-    solved: 'Montado. Embaralhe para começar.', scrambling: 'Embaralhando…', ready: 'Embaralhado. Sua vez!',
+    label: 'Cubo mágico. Arraste uma face para girá-la, ou o fundo para girar o cubo.',
+    solved: 'Montado. Embaralhe para começar.', scrambling: 'Embaralhando…', ready: 'Embaralhado. Arraste uma face para girá-la.',
     unsolved: 'Desmontado. Arraste uma face para girá-la.', win: (time) => `Você montou em ${time}!`,
     scramble: 'Embaralhar', reset: 'Reiniciar',
-    turn: (face, back) => `Girar face ${face}${back ? ' ao contrário' : ''}`,
-    faces: { U: 'de cima', D: 'de baixo', L: 'esquerda', R: 'direita', F: 'da frente', B: 'de trás' },
   },
   cmd: {
     input: 'Comando', intro: 'Portfolio XP [Versão 0.99]\nDigite "ajuda" para ver os comandos.\n\n',

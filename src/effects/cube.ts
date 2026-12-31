@@ -17,12 +17,6 @@ const FACES: { normal: Vector3; color: string }[] = [
 ];
 const AXES = [new Vector3(1, 0, 0), new Vector3(0, 1, 0), new Vector3(0, 0, 1)];
 
-// Movimientos en notación estándar: eje de la cara, girando en sentido horario visto de frente.
-const MOVES: Record<string, Vector3> = {
-  U: new Vector3(0, 1, 0), D: new Vector3(0, -1, 0), L: new Vector3(-1, 0, 0),
-  R: new Vector3(1, 0, 0), F: new Vector3(0, 0, 1), B: new Vector3(0, 0, -1),
-};
-
 interface Turn {
   /** Eje con signo: gira 90° positivos a su alrededor. */
   axis: Vector3;
@@ -189,6 +183,8 @@ export function createCube() {
   const raycaster = new Raycaster();
   let drag: { x: number; y: number; hit: { point: Vector3; normal: Vector3; cell: Vector3 } | null; done: boolean } | null = null;
 
+  // Sin esto, el navegador puede tomar el arrastre como un gesto suyo y perder el toque siguiente.
+  canvas.addEventListener('touchstart', (event) => event.preventDefault(), { passive: false });
   canvas.addEventListener('pointerdown', (event) => {
     if (drag) return;
     canvas.setPointerCapture(event.pointerId);
@@ -248,20 +244,6 @@ export function createCube() {
     node.addEventListener('click', action);
     return node;
   };
-  const names = m().cube.faces;
-  const keys = Object.entries(MOVES).flatMap(([key, axis]) => {
-    // Horario visto de frente equivale a -90° alrededor de la normal.
-    const move = (direction: 1 | -1) => () => {
-      if (mixing) return;
-      const signed = axis.clone().multiplyScalar(-direction);
-      push(signed, -direction);
-    };
-    return [
-      button(key, m().cube.turn(names[key]!, false), move(1)),
-      button(`${key}'`, m().cube.turn(names[key]!, true), move(-1)),
-    ];
-  });
-
   const resize = new ResizeObserver(() => {
     const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
@@ -275,8 +257,7 @@ export function createCube() {
   const element = el('div', { class: 'cube' },
     canvas,
     el('div', { class: 'cube-info' }, status, clock),
-    el('div', { class: 'cube-actions' }, button(m().cube.scramble, m().cube.scramble, scramble), button(m().cube.reset, m().cube.reset, reset)),
-    el('div', { class: 'cube-keys' }, ...keys));
+    el('div', { class: 'cube-actions' }, button(m().cube.scramble, m().cube.scramble, scramble), button(m().cube.reset, m().cube.reset, reset)));
 
   return {
     element,
