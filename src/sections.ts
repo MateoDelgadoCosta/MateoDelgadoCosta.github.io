@@ -86,7 +86,7 @@ function tech(): DesktopSection {
 }
 
 export function openProject(project: Project) {
-  const videos = (project.videos ?? []).map((href, i) => [m().projects.video(i + 1), href] as const);
+  const videos = (project.videos ?? []).map(({ label, url }) => [tr(label), url] as const);
   const links = ([[m().projects.web, project.web], [m().projects.repo, project.repo], ...videos] as const).flatMap(([text, href]) =>
     href ? [el('a', { class: 'xp-button', href, target: '_blank', rel: 'noopener noreferrer' }, text)] : []);
   openDialog({

@@ -35,7 +35,7 @@ const en = {
   tech: { window: 'Control Panel', rebuild: 'Rebuild', count: (n: number) => `${n} categories` },
   projects: {
     window: 'My Projects', count: (n: number) => `${n} objects`, die: "Can't decide which one to open? Let the die choose.",
-    web: 'Visit website', repo: 'View repository', video: (n: number) => `Watch video ${n}`,
+    web: 'Visit website', repo: 'View repository',
     slow: 'The free server falls asleep: the first load may take a few minutes.',
   },
   die: { roll: 'Roll the die', rolling: 'Rolling…', result: (n: number) => `You got ${n}. Roll again` },
@@ -135,7 +135,7 @@ const es: Messages = {
   tech: { window: 'Panel de control', rebuild: 'Reconstruir', count: (n) => `${n} categorías` },
   projects: {
     window: 'Mis proyectos', count: (n) => `${n} objetos`, die: '¿No sabés cuál abrir? Que decida el dado.',
-    web: 'Ir a la web', repo: 'Ver repositorio', video: (n) => `Ver video ${n}`,
+    web: 'Ir a la web', repo: 'Ver repositorio',
     slow: 'El servidor gratuito se duerme: la primera carga puede tardar unos minutos.',
   },
   die: { roll: 'Tirar el dado', rolling: 'Rodando…', result: (n) => `Salió ${n}. Tirar de nuevo` },
@@ -234,7 +234,7 @@ const pt: Messages = {
   tech: { window: 'Painel de controle', rebuild: 'Reconstruir', count: (n) => `${n} categorias` },
   projects: {
     window: 'Meus projetos', count: (n) => `${n} objetos`, die: 'Não sabe qual abrir? Deixe o dado decidir.',
-    web: 'Ir ao site', repo: 'Ver repositório', video: (n) => `Ver vídeo ${n}`,
+    web: 'Ir ao site', repo: 'Ver repositório',
     slow: 'O servidor gratuito adormece: o primeiro carregamento pode levar alguns minutos.',
   },
   die: { roll: 'Jogar o dado', rolling: 'Rolando…', result: (n) => `Deu ${n}. Jogar de novo` },

@@ -8,7 +8,7 @@ export interface Project {
   /** Solo repositorios públicos: uno privado le da 404 a quien visita. */
   repo?: string;
   web?: string;
-  videos?: string[];
+  videos?: { label: Localized; url: string }[];
   /** El backend usa un plan gratuito que se duerme y tarda en responder la primera vez. */
   slowStart?: boolean;
 }
@@ -23,7 +23,10 @@ export const projects: Project[] = [
       pt: 'Uma plataforma educacional que transforma o curso em um jogo, com experiência, moedas, rankings e desafios. É um projeto da faculdade feito por várias equipes: microsserviços atrás de um API gateway, conectados com Kafka e reunidos em um front-end unificado. Eu participei do serviço de roadmap, o caminho que cada estudante percorre, que usa Neo4j.',
     },
     tech: ['Java 21', 'Spring Boot', 'Microservices', 'API Gateway', 'Kafka', 'Neo4j', 'PostgreSQL', 'Flyway', 'Docker', 'GitHub Actions'],
-    videos: ['https://youtu.be/KdUW7zKKMUc', 'https://youtu.be/gnN83pAGz1g'],
+    videos: [
+      { label: { en: 'What is AulaQuest? (video)', es: '¿Qué es AulaQuest? (video)', pt: 'O que é o AulaQuest? (vídeo)' }, url: 'https://youtu.be/KdUW7zKKMUc' },
+      { label: { en: 'Full presentation (video)', es: 'Presentación completa (video)', pt: 'Apresentação completa (vídeo)' }, url: 'https://youtu.be/gnN83pAGz1g' },
+    ],
   },
   {
     name: 'Monolith Tower',
